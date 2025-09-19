@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skyline</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<style>
+    /* Basic styling to remove default margins and paddings */
+.hero {
+    margin: 0;
+    padding: 0;
+    font-family: sans-serif;
+    color: #000000; /* White text color for readability */
+}
+
+/* The Hero Section Container */
+.hero {
+    /* Set a specific height and center content */
+    height: 100vh; /* This makes the hero section fill the entire viewport height */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    
+    /* Background Image and its properties */
+    background:url('./—Pngtree—3d\ illustration\ of\ unfinished\ skyscrapers_5596200.jpg');
+    background-size: cover; /* Ensures the image covers the entire container */
+    background-position: center; /* Centers the image */
+    background-repeat: no-repeat; /* Prevents the image from repeating */
+  
+}
+
+/* The Content within the Hero Section */
+.hero-content {
+    max-width: 800px; /* Limits the width of the text for better readability on large screens */
+    padding: 20px;
+}
+
+.hero-content h1 {
+    font-size: 3.5rem; /* Larger font size for the main title */
+    margin-bottom: 20px;
+}
+
+.hero-content p {
+    font-size: 1.2rem; /* Font size for the paragraph */
+    line-height: 1.6;
+}
+.about{
+    padding: 6%;
+    font-size: larger;
+    
+}
+
+/* Custom styles for the About section */
+.about-section {
+    background-color: #f8f9fa; /* Light gray background */
+    color: #333;
+}
+
+.about-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #007bff; /* Primary blue color */
+    margin-bottom: 0.5rem;
+}
+
+.about-subtitle {
+    font-size: 1.5rem;
+    font-weight: 400;
+    color: #555;
+    margin-bottom: 1.5rem;
+}
+
+.lead {
+    font-size: 1.15rem;
+    line-height: 1.7;
+}
+
+/* Custom styling for the image */
+.custom-image-style {
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+}
+
+.custom-image-style:hover {
+    transform: scale(1.02); /* Slight zoom on hover */
+}
+
+/* Custom button style to match the color scheme */
+.btn-primary {
+    background-color: #007bff;
+    border-color: #007bff;
+    padding: 10px 25px;
+    font-weight: 600;
+    transition: background-color 0.3s ease;
+}
+
+.btn-primary:hover {
+    background-color: #0056b3;
+    border-color: #0056b3;
+}
+/* Custom styles to enhance the Bootstrap design */
+.services-section {
+    background-color: #f8f9fa; /* Light gray background for contrast */
+}
+
+/* Enhancing the card title from default Bootstrap */
+.card-title {
+    color: #007bff; /* A nice blue to stand out */
+    font-size: 1.5rem;
+}
+
+/* Custom list styling */
+.custom-list li {
+    font-size: 1rem;
+    line-height: 1.8;
+    position: relative;
+    padding-left: 25px; /* Space for the custom bullet point */
+}
+.custom-card {
+    border-radius: 15px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.custom-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 1rem 3rem rgb(29, 91, 166) !important;
+}
+
+.card-title {
+    color: #0d6efd; /* Bootstrap primary blue */
+}
+
+/* List item styling for a clean look */
+.custom-list li {
+    padding: 1rem 0;
+    border-bottom: 1px solid #dee2e6; /* Light gray line between items */
+}
+
+.custom-list li:last-child {
+    border-bottom: none; /* Remove border from the last item */
+}
+/* General Styling for Nav */
+/* General Styling for Nav */
+
+
+:root {
+  --primary-color: #fffefe;
+  --secondary-color: #000000;
+  --link-color: rgb(0, 0, 0);
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: var(--primary-color);
+  color: var(--link-color);
+  padding: 1rem 1.5rem;
+}
+
+.logo {
+  color: var(--link-color);
+  text-decoration: none;
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+.nav-menu {
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-item {
+  margin-left: 20px;
+}
+
+.nav-link {
+  color: var(--link-color);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.nav-link:hover {
+  color:rgb(29, 91, 166);
+}
+
+.menu-toggle {
+  display: none;
+  cursor: pointer;
+}
+
+.bar {
+  display: block;
+  width: 25px;
+  height: 3px;
+  margin: 5px auto;
+  transition: all 0.3s ease-in-out;
+  background-color: var(--link-color);
+}
+
+/* --- Mobile Styles --- */
+@media (max-width: 768px) {
+  .nav-menu {
+    position: fixed;
+    left: -100%;
+    top: 60px; /* Adjust based on navbar height */
+    flex-direction: column;
+    background-color: var(--primary-color);
+    width: 100%;
+    text-align: center;
+    transition: 0.3s;
+  }
+
+  .nav-menu.active {
+    left: 0;
+  }
+
+  .nav-item {
+    margin: 16px 0;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .menu-toggle.active .bar:nth-child(2) {
+    opacity: 0;
+  }
+
+  .menu-toggle.active .bar:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+  }
+
+  .menu-toggle.active .bar:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
+  }
+}
+</style>
+<header class="main-header">
+    
+    <nav class="navbar">
+  <a href="#" class="logo" style="color:rgb(29, 91, 166);">Skyline</a>
+  <div class="menu-toggle" id="mobile-menu">
+    <span class="bar"></span>
+    <span class="bar"></span>
+    <span class="bar"></span>
+  </div>
+  <ul class="nav-menu" id="nav-menu">
+    <li class="nav-item"><a href="#" class="nav-link">Home</a></li>
+    <li class="nav-item"><a href="#About" class="nav-link">About</a></li>
+    <li class="nav-item"><a href="#Service" class="nav-link">Services</a></li>
+     <li class="nav-item"><a href="#Portfolio" class="nav-link">Works</a></li>
+    <li class="nav-item"><a href="#contact" class="nav-link">Contact</a></li>
+  </ul>
+</nav>
+</header>
+<body>
+   <hero>
+     <div class="hero">
+        <div class="hero-content">
+            <h1 style="color: rgb(29, 91, 166); font-weight: 900;">Building Dreams, Designing Futures.</h1>
+            <p style="color: rgb(255, 255, 255); font-weight: 700; font-size:20px;">Expert Construction & Architectural Design Services</p>
+        </div>
+    </div>
+   </hero>
+
+   <section id="About">
+     <div class="container my-5">
+            <div class="row align-items-center">
+                
+                <div class="col-lg-6 mb-4 mb-lg-0">
+                    <img src="https://i.pinimg.com/736x/11/07/0d/11070dede34f37badeb6a40ec0fe9fac.jpg" class="img-fluid custom-image-style" alt="Our Team Working" style="width: 500px;">
+                </div>
+                
+                <div class="col-lg-6">
+                    <h2 class="about-title" style="color: rgb(29, 91, 166);">About Us</h2>
+                    <h4 class="about-subtitle">We Build a Better Tomorrow</h4>
+                    <p class="lead">
+                        At Skyline Constructions & Designs, we believe every great structure begins with a powerful idea. For over a decade, we have been shaping skylines and creating timeless spaces for families, businesses, and communities
+                    </p>
+                    <p>
+                       Our team brings together experienced architects, structural engineers, and skilled builders who work seamlessly to design and deliver projects that combine beauty, functionality, and durability. Whether it’s a modern villa, a corporate office, or an entire residential complex, we ensure quality, safety, and sustainability in every detail.
+                    </p>
+                    <a href="#" class="btn btn-primary mt-3" style=" background-color: rgb(29, 91, 166);">Learn More</a>
+                </div>
+                
+            </div>
+        </div>
+   </section>
+
+   <section id="Service">
+         <div class="container my-5">
+            <h2 class="text-center mb-5 display-5 fw-bold" style="color:rgb(29, 91, 166);">Our Services</h2>
+            
+            <div class="row g-4">
+                
+                <div class="col-md-6">
+                    <div class="card h-100 shadow-sm custom-card">
+                        <div class="card-body p-4">
+                            <h3 class="card-title fw-bold" style="color: rgb(29, 91, 166);">
+                                 Construction Services
+                            </h3>
+                            <ul class="list-unstyled custom-list mt-4">
+                                <li>Residential & Commercial Buildings</li>
+                                <li>Renovations & Remodeling</li>
+                                <li>Interior Fit-Out & Project Management</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6">
+                    <div class="card h-100 shadow-sm custom-card">
+                        <div class="card-body p-4">
+                            <h3 class="card-title fw-bold" style="color: rgb(29, 91, 166);">
+                                Architecture & Design Services
+                            </h3>
+                            <ul class="list-unstyled custom-list mt-4">
+                                <li>3D Floor Plans & Rendering</li>
+                                <li>Modern Interior & Exterior Design</li>
+                                <li>Sustainable & Smart Building Solutions</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+   </section>
+
+   <section id="Portfolio">
+         <h2 class="text-center mb-5 display-5 fw-bold" style="color:rgb(29, 91, 166);">Our Works</h2>
+         <div class="container col-xxl-8 px-4 py-5"> 
+            <div class="row flex-lg-row-reverse align-items-center g-5 py-5">
+                 <div class="col-10 col-sm-8 col-lg-6"> 
+                    <img src="https://i.pinimg.com/1200x/77/40/c4/7740c42ff80e80cab457718231d3e0e6.jpg" class="d-block mx-lg-auto img-fluid rounded-4" alt="Bootstrap Themes" width="700" height="500" loading="lazy">
+                 </div> 
+                 <div class="col-lg-6">
+                     <h1 class="display-5 fw-bold text-body-emphasis lh-1 mb-3">Urban Corporate Office</h1> 
+                     <p class="lead">We designed and built a state-of-the-art workspace for a leading IT company, accommodating 200+ employees. The project focused on ergonomic interiors, collaborative meeting zones, and open workspaces that boost creativity and productivity. The design integrates smart lighting systems, noise-controlled panels, and flexible workstations, making it a modern hub for business growth.</p> <div class="d-grid gap-2 d-md-flex justify-content-md-start">
+                         <button type="button" class="btn btn-outline-secondary btn-lg px-4">View Work</button> 
+                        </div>
+                     </div> 
+                    </div> 
+                </div>
+
+                <div class="container col-xxl-8 px-4 py-5"> 
+            <div class="row flex-lg-row-reverse align-items-center g-5 py-5">
+                 <div class="col-10 col-sm-8 col-lg-6"> 
+                    <img src="https://i.pinimg.com/1200x/b2/cc/54/b2cc54ccd0350eaf2aed3ce34d200e6c.jpg" class="d-block mx-lg-auto img-fluid rounded-4" alt="Bootstrap Themes" width="700" height="500" loading="lazy">
+                 </div> 
+                 <div class="col-lg-6">
+                     <h1 class="display-5 fw-bold text-body-emphasis lh-1 mb-3">Retail & Commercial Hub</h1> 
+                     <p class="lead">A multi-storey shopping and business complex designed to attract both consumers and investors. The project combines futuristic architecture with functional layouts, offering retail showrooms, office spaces, and leisure zones. With ample parking, glass façades, and premium finishes, the hub stands as a landmark for modern commercial development in the city.</p> <div class="d-grid gap-2 d-md-flex justify-content-md-start">
+                         <button type="button" class="btn btn-outline-secondary btn-lg px-4">View Work</button> 
+                        </div>
+                     </div> 
+                    </div> 
+                </div>
+
+                          <div class="container col-xxl-8 px-4 py-5"> 
+            <div class="row flex-lg-row-reverse align-items-center g-5 py-5">
+                 <div class="col-10 col-sm-8 col-lg-6"> 
+                    <img src="https://i.pinimg.com/736x/58/b2/88/58b2883f0659b4e3b4a888c630705446.jpg" class="d-block mx-lg-auto img-fluid rounded-4" alt="Bootstrap Themes" width="700" height="500" loading="lazy">
+                 </div> 
+                 <div class="col-lg-6">
+                     <h1 class="display-5 fw-bold text-body-emphasis lh-1 mb-3">Modern Luxury Villa</h1> 
+                     <p class="lead">A 5,000 sq. ft. luxury residence designed with a contemporary approach that blends elegance with comfort. The villa features open floor layouts, double-height living spaces, and expansive glass walls that bring in natural light. Sustainable design elements such as rainwater harvesting, solar heating, and energy-efficient materials ensure eco-friendly living without compromising on style.</p> <div class="d-grid gap-2 d-md-flex justify-content-md-start">
+                         <button type="button" class="btn btn-outline-secondary btn-lg px-4">View Work</button> 
+                        </div>
+                     </div> 
+                    </div> 
+                </div>
+
+   </section>
+
+    <section class="d-flex align-items-center justify-content-center min-vh-100 py-5">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="card shadow-lg custom-card">
+                        <div class="card-body p-5">
+                            <h2 class="card-title text-center mb-4 display-5 fw-bold"style="color: rgb(29, 91, 166);">Why Choose Us</h2>
+                            <ul class="list-unstyled custom-list">
+                                <li>
+                                    <div class="icon-text-container">
+                                        <h5 class="fw-bold">Trusted Expertise:</h5> 
+                                        <p class="mb-0">Over a decade of proven experience.</p>
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="icon-text-container">
+                                        <h5 class="fw-bold">Innovative Designs:</h5> 
+                                        <p class="mb-0">Blend of functionality, creativity, and aesthetics.</p>
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="icon-text-container">
+                                        <h5 class="fw-bold">Quality Commitment:</h5> 
+                                        <p class="mb-0">Premium materials & international standards.</p>
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="icon-text-container">
+                                        <h5 class="fw-bold">On-Time Delivery:</h5> 
+                                        <p class="mb-0">Strict project timelines & milestone tracking.</p>
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="icon-text-container">
+                                        <h5 class="fw-bold">Transparent Pricing:</h5> 
+                                        <p class="mb-0">No hidden costs, fair and upfront quotes.</p>
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="icon-text-container">
+                                        <h5 class="fw-bold">Customer-Centric Approach:</h5> 
+                                        <p class="mb-0">We design around your vision, not just blueprints.</p>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="Review">
+        <section class="testimonials-section py-5">
+        <div class="container my-5">
+            <h2 class="text-center mb-5 display-5 fw-bold" style="color:rgb(29, 91, 166);">What Our Clients Say</h2>
+            
+            <div class="row g-4">
+                
+                <div class="col-lg-4 col-md-6">
+                    <div class="card h-100 shadow-sm custom-card">
+                        <div class="card-body">
+                            <blockquote class="blockquote mb-0">
+                                <p class="lead">“Skyline Constructions delivered our dream home with unmatched quality. The design was beyond expectations, and they kept us informed throughout the project.”</p>
+                                <footer class="blockquote-footer mt-3">
+                                    <cite title="Source Title">Mr. Imran</cite>
+                                    <p class="mb-0 text-muted">Villa Owner</p>
+                                </footer>
+                            </blockquote>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6">
+                    <div class="card h-100 shadow-sm custom-card">
+                        <div class="card-body">
+                            <blockquote class="blockquote mb-0">
+                                <p class="lead">“Our office was designed and built on time. The interiors perfectly reflect our brand identity and boost employee productivity.”</p>
+                                <footer class="blockquote-footer mt-3">
+                                    <cite title="Source Title">Mrs. Shalini</cite>
+                                    <p class="mb-0 text-muted">Entrepreneur</p>
+                                </footer>
+                            </blockquote>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6">
+                    <div class="card h-100 shadow-sm custom-card">
+                        <div class="card-body">
+                            <blockquote class="blockquote mb-0">
+                                <p class="lead">“Professional, reliable, and highly innovative. They handled everything from design approvals to final handover.”</p>
+                                <footer class="blockquote-footer mt-3">
+                                    <cite title="Source Title">Mr. Joseph</cite>
+                                    <p class="mb-0 text-muted">Real Estate Developer</p>
+                                </footer>
+                            </blockquote>
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+
+    </section>
+
+    <section id="contact">
+        <section class="testimonials-section py-5">
+        <div class="container my-5">
+            <h2 class="text-center mb-5 display-5 fw-bold" style="color:rgb(29, 91, 166);">Contact Us</h2>
+            
+            <div class="row g-4">
+                
+                <div class="col-lg-12 col-md-6">
+                    <div class="card h-100 shadow-sm custom-card" style="background-color: rgb(29, 91, 166); color: white">
+                        <div class="card-body">
+                            <blockquote class="blockquote mb-0">
+                                <ul>
+                                    <p>Office: 123 Skyline Avenue, Downtown City, Country</p>
+                                    <p>Phone: +91 98765 43210</p>
+                                    <p>Email: contact@skylineconstructions.com</p>
+                                    <p>Business Hours:
+                                       Mon – Sat: 9:00 AM – 6:00 PM
+                                       Sunday: Closed</p>
+                                </ul>
+                            </blockquote>
+                        </div>
+                    </div>
+                </div>
+    </section>
+        <section class="form-section d-flex align-items-center justify-content-center min-vh-100 py-5">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-7 col-md-9">
+                    <div class="card shadow-lg custom-card">
+                        <div class="card-body p-4 p-md-5">
+                            <h2 class="card-title text-center mb-4 fw-bold" style="color: rgb(29, 91, 166);">Request a Call Back</h2>
+                            <p class="text-center text-muted mb-4">Fill out the form below and we will get back to you shortly.</p>
+                            
+                            <form action="#" method="POST">
+                                
+                                <div class="mb-3">
+                                    <label for="fullName" class="form-label">Full Name</label>
+                                    <input type="text" class="form-control" id="fullName" name="fullName" required>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label for="email" class="form-label">Email Address</label>
+                                    <input type="email" class="form-control" id="email" name="email" required>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label for="phone" class="form-label">Phone Number</label>
+                                    <input type="tel" class="form-control" id="phone" name="phone" required>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label for="serviceType" class="form-label">Type of Service</label>
+                                    <select id="serviceType" name="serviceType" class="form-select" required>
+                                        <option selected disabled value="">-- Select a Service --</option>
+                                        <option value="construction">Construction</option>
+                                        <option value="architecture">Architecture</option>
+                                        <option value="both">Both</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="mb-4">
+                                    <label for="message" class="form-label">Message</label>
+                                    <textarea id="message" name="message" class="form-control" rows="5" required></textarea>
+                                </div>
+                                
+                                <div class="d-grid gap-2">
+                                    <button type="submit" class="btn btn-primary btn-lg" style="background-color: rgb(29, 91, 166);">Request a Call Back</button>
+                                </div>
+                                
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <footer class="bg-light text-center text-lg-start mt-5 py-4">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-4 col-md-12 mb-4 mb-lg-0">
+        <h5 class="text-uppercase" style="color:rgb(29, 91, 166); font-weight: 800;">Skyline Constructions & Designs</h5>
+        <p class="text-muted">
+          We create landmarks that stand the test of time, blending engineering excellence with architectural creativity. Over the years, we’ve grown into a trusted name in construction and design, delivering spaces that inspire and endure.
+        </p>
+      </div>
+
+      
+      <div class="col-lg-4 col-md-6 mb-4 mb-lg-0">
+        <h5 class="text-uppercase"style="color:rgb(29, 91, 166);">Follow Us</h5>
+         <div class="contact-info">
+                    <div class="contact-item">
+                        <span><img src="./gmail.png" style="width: 20px; height:20px;"></span>
+                        <span>skyline_construction@gmail.com</span>
+                    </div>
+                    <div class="contact-item">
+                        <a href="https://www.instagram.com/editwave_media?igsh=b3ZwOGdrNWpodHph" style="text-decoration-line: none; color:rgb(0, 0, 0)">
+                        <span><img src="./instagram.png" style="width: 20px; height:20px;"></span>
+                        <span>instagram.com/in/skyline_construction</span>
+                        </a>
+                    </div>
+                    <div class="contact-item">
+                        <span><img src="./youtube.png" style="width: 20px; height:20px;"></span>
+                        <span>youtube.com/skyline_construction</span>
+                    </div>
+                 
+                </div>
+    </div>
+
+    <div class="text-center p-3 mt-4" style="background-color: rgba(0, 0, 0, 0.05);">
+      © 2024 Skyline Constructions & Designs. All Rights Reserved.
+    </div>
+  </div>
+</footer>
+</body>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <script>
+        const mobileMenu = document.getElementById('mobile-menu');
+const navMenu = document.getElementById('nav-menu');
+
+mobileMenu.addEventListener('click', () => {
+  mobileMenu.classList.toggle('active');
+  navMenu.classList.toggle('active');
+});
+
+// Optional: Close menu when a link is clicked
+document.querySelectorAll('.nav-link').forEach(link => {
+  link.addEventListener('click', () => {
+    mobileMenu.classList.remove('active');
+    navMenu.classList.remove('active');
+  });
+});
+    </script>
+
+
+</html>
